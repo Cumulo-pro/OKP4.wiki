@@ -1,4 +1,4 @@
-# OKP4 Validator Services
+<h2>RPC, API/REST, gRPC, LIVE PEER</h2>
 <table border="0" class="chainservice">
   <tr>
     <td class="enunc">RPC:</td>
@@ -23,7 +23,7 @@
 </table>
 <hr>
 <h2>Snapshot</h2>
-info: <a href="http://74.208.94.42/okp4datos/logsnap.html">snapshot OKP4</a>
+<p>info: <a href="http://74.208.94.42/okp4datos/logsnap.html">snapshot OKP4</a></p>
 <p>The snapshots package implements automatic support for Tendermint state synchronisation in Cosmos SDK-based applications, such as OKP4. To use the snapshot perform the following steps:</p>
 <br>
 <h3>pruning</h3>
