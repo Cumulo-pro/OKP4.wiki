@@ -1,4 +1,4 @@
-
+# OKP4 Validator Services
 <table border="0" class="chainservice">
   <tr>
     <td class="enunc">RPC:</td>
@@ -22,36 +22,34 @@
   </tr>
 </table>
 <hr>
-<h4>Snapshot</h4>
-<object data="http://74.208.94.42/okp4datos/logsnap.html" width="100%" frameborder="0" style=""></object>
+<h2>Snapshot</h2>
+info: <a href="http://74.208.94.42/okp4datos/logsnap.html">snapshot OKP4</a>
 <p>The snapshots package implements automatic support for Tendermint state synchronisation in Cosmos SDK-based applications, such as OKP4. To use the snapshot perform the following steps:</p>
 <br>
-<h5>pruning</h5>
+<h3>pruning</h3>
 <p>We suggest you make  pruning adjustment on your node as on the node where you serve your snapshot. In our case the pruning is tuned like this:</p>
 
-    <code class="code">pruning="custom"<br>
-pruning_keep_recent="100"<br>
-pruning_keep_every="0"<br>
-pruning_interval="10"<br>
-sed -i -e "s/^pruning *=.*/pruning = \"$pruning\"/" $HOME/.okp4d/config/app.toml<br>
-sed -i -e "s/^pruning-keep-recent *=.*/pruning-keep-recent = \"$pruning_keep_recent\"/" $HOME/.okp4d/config/app.toml<br>
-sed -i -e "s/^pruning-keep-every *=.*/pruning-keep-every = \"$pruning_keep_every\"/" $HOME/.okp4d/config/app.toml<br>
-sed -i -e "s/^pruning-interval *=.*/pruning-interval = \"$pruning_interval\"/" $HOME/.okp4d/config/app.toml</code>
-<br><br>
-<h5>How To Process OKP4 Snapshot</h5>
+    pruning="custom"
+    pruning_keep_recent="100"
+    pruning_keep_every="0"
+    pruning_interval="10"
+    sed -i -e "s/^pruning *=.*/pruning = \"$pruning\"/" $HOME/.okp4d/config/app.toml
+    sed -i -e "s/^pruning-keep-recent *=.*/pruning-keep-recent = \"$pruning_keep_recent\"/" $HOME/.okp4d/config/app.toml
+    sed -i -e "s/^pruning-keep-every *=.*/pruning-keep-every = \"$pruning_keep_every\"/" $HOME/.okp4d/config/app.toml
+    sed -i -e "s/^pruning-interval *=.*/pruning-interval = \"$pruning_interval\"/" $HOME/.okp4d/config/app.toml
+<br>
+<h3>How To Process OKP4 Snapshot</h3>
 
-    <code class="code">sudo systemctl stop okp4d<br>
-<br>
-cp $HOME/.okp4d/data/priv_validator_state.json $HOME/.okp4d/priv_validator_state.json.backup<br>
-okp4d tendermint unsafe-reset-all --home $HOME/.okp4d --keep-addr-book<br>
-<br>
-SNAP_FILE=$(curl -s http://74.208.94.42/okp4datos/ | egrep -o ">OKP4.*\.tar" | tr -d ">")<br>
-curl http://74.208.94.42/okp4datos/${SNAP_FILE} | tar -xf - -C $HOME/.okp4d/data<br>
-<br>
-mv $HOME/.okp4d/priv_validator_state.json.backup $HOME/.okp4d/data/priv_validator_state.json                      <br>
-<br>
-sudo systemctl restart okp4d<br>
-sudo journalctl -u okp4d -f --no-hostname -o cat
-    </code>
-</div>
+    sudo systemctl stop okp4d
+    
+    cp $HOME/.okp4d/data/priv_validator_state.json $HOME/.okp4d/priv_validator_state.json.backup
+    okp4d tendermint unsafe-reset-all --home $HOME/.okp4d --keep-addr-book
+
+    SNAP_FILE=$(curl -s http://74.208.94.42/okp4datos/ | egrep -o ">OKP4.*\.tar" | tr -d ">")
+    curl http://74.208.94.42/okp4datos/${SNAP_FILE} | tar -xf - -C $HOME/.okp4d/data
+
+    mv $HOME/.okp4d/priv_validator_state.json.backup $HOME/.okp4d/data/priv_validator_state.json               
+
+    sudo systemctl restart okp4d
+    sudo journalctl -u okp4d -f --no-hostname -o cat
 
